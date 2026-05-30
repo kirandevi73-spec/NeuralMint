@@ -1,0 +1,59 @@
+version: '3.8'
+
+services:
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    environment:
+      - VITE_BACKEND_URL=http://localhost:5000
+      - VITE_API_URL=http://localhost:5000
+      - VITE_AI_ENGINE_URL=http://localhost:8000
+      - VITE_CONTRACT_ADDRESS=${CONTRACT_ADDRESS}
+      - VITE_ERC20_TOKEN_ADDRESS=${ERC20_TOKEN_ADDRESS}
+    user: "1000:1000"
+    networks:
+      - ai-marketplace
+
+  backend:
+    build: ./backend
+    ports:
+      - "5000:5000"
+    depends_on:
+      - mongodb
+    env_file:
+      - .env
+    environment:
+      - AI_ENGINE_URL=http://ai-engine:8000
+    user: "1000:1000"
+    networks:
+      - ai-marketplace
+
+  ai-engine:
+    build: ./ai-engine
+    ports:
+      - "8000:8000"
+    volumes:
+      - model_weights:/models
+    user: "1000:1000"
+    networks:
+      - ai-marketplace
+
+  mongodb:
+    image: mongo:7
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - ai-marketplace
+
+volumes:
+  mongodb_data:
+  model_weights:
+
+networks:
+  ai-marketplace:
+    driver: bridge

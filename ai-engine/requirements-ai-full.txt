@@ -1,0 +1,4 @@
+-r requirements.txt
+tensorflow-cpu==2.15.0
+torch==2.1.2
+opencv-python-headless==4.9.0.80

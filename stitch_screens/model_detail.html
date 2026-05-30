@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Model Detail - NEURALMINT</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        /* Fallback for Geist if not loaded locally */
+        @font-face {
+            font-family: 'Geist';
+            src: local('Inter');
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed-variant": "#6700b5",
+                    "primary": "#dcb8ff",
+                    "surface-container-highest": "#323348",
+                    "on-tertiary-container": "#d9e2e8",
+                    "error-container": "#93000a",
+                    "on-tertiary": "#293236",
+                    "surface-variant": "#323348",
+                    "primary-container": "#8a2be2",
+                    "error": "#ffb4ab",
+                    "on-secondary": "#003737",
+                    "surface": "#111225",
+                    "surface-dim": "#111225",
+                    "primary-fixed": "#efdbff",
+                    "on-secondary-container": "#007070",
+                    "inverse-surface": "#e1e0fb",
+                    "on-secondary-fixed": "#002020",
+                    "on-background": "#e1e0fb",
+                    "primary-fixed-dim": "#dcb8ff",
+                    "tertiary-container": "#5c656a",
+                    "outline-variant": "#4c4354",
+                    "tertiary-fixed": "#dbe4ea",
+                    "on-tertiary-fixed-variant": "#3f484d",
+                    "on-primary": "#480081",
+                    "inverse-primary": "#8422dc",
+                    "on-error-container": "#ffdad6",
+                    "secondary-container": "#00fbfb",
+                    "inverse-on-surface": "#2e2f43",
+                    "on-secondary-fixed-variant": "#004f4f",
+                    "secondary": "#ffffff",
+                    "outline": "#988ca0",
+                    "surface-bright": "#37374d",
+                    "tertiary": "#bfc8ce",
+                    "secondary-fixed-dim": "#00dddd",
+                    "on-primary-container": "#eed9ff",
+                    "on-error": "#690005",
+                    "on-tertiary-fixed": "#141d21",
+                    "secondary-fixed": "#00fbfb",
+                    "surface-tint": "#dcb8ff",
+                    "surface-container": "#1d1e32",
+                    "on-surface": "#e1e0fb",
+                    "surface-container-lowest": "#0b0c1f",
+                    "surface-container-low": "#191a2d",
+                    "on-primary-fixed": "#2c0051",
+                    "on-surface-variant": "#cfc2d7",
+                    "surface-container-high": "#27283d",
+                    "tertiary-fixed-dim": "#bfc8ce",
+                    "background": "#111225"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "xl": "80px",
+                    "xs": "8px",
+                    "md": "24px",
+                    "margin-desktop": "64px",
+                    "margin-mobile": "20px",
+                    "lg": "48px",
+                    "base": "4px",
+                    "sm": "12px"
+            },
+            "fontFamily": {
+                    "display-lg-mobile": ["Geist", "sans-serif"],
+                    "body-md": ["Inter", "sans-serif"],
+                    "body-lg": ["Inter", "sans-serif"],
+                    "display-lg": ["Geist", "sans-serif"],
+                    "code-md": ["JetBrains Mono", "monospace"],
+                    "label-sm": ["JetBrains Mono", "monospace"],
+                    "headline-md": ["Geist", "sans-serif"]
+            },
+            "fontSize": {
+                    "display-lg-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                    "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                    "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                    "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                    "code-md": ["14px", { "lineHeight": "1.4", "letterSpacing": "0em", "fontWeight": "500" }],
+                    "label-sm": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                    "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }]
+            }
+          }
+        }
+      }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md text-body-md min-h-screen flex flex-col selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- TopAppBar -->
+<nav class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16 bg-surface/10 dark:bg-surface-container-low/10 backdrop-blur-xl border-b border-white/10 shadow-[0_0_20px_rgba(138,43,226,0.15)]">
+<!-- Brand -->
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary text-2xl" style="font-variation-settings: 'FILL' 1;">generating_tokens</span>
+<span class="text-headline-md font-display-lg font-bold tracking-tighter text-primary dark:text-primary-fixed">NEURALMINT</span>
+</div>
+<!-- Navigation Links (Web) -->
+<div class="hidden md:flex items-center gap-lg h-full">
+<a class="h-full flex items-center pt-1 text-secondary dark:text-secondary-fixed border-b-2 border-secondary-container pb-1" href="#">
+<span class="font-label-sm text-label-sm">Marketplace</span>
+</a>
+<a class="h-full flex items-center text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors hover:bg-white/5 transition-all duration-300 px-3" href="#">
+<span class="font-label-sm text-label-sm">Upload</span>
+</a>
+<a class="h-full flex items-center text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors hover:bg-white/5 transition-all duration-300 px-3" href="#">
+<span class="font-label-sm text-label-sm">Portfolio</span>
+</a>
+<a class="h-full flex items-center text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors hover:bg-white/5 transition-all duration-300 px-3" href="#">
+<span class="font-label-sm text-label-sm">Admin</span>
+</a>
+</div>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-md">
+<button class="hidden md:flex items-center justify-center bg-white/5 border border-white/10 backdrop-blur-md text-primary-fixed font-code-md text-code-md px-4 py-2 rounded-lg hover:bg-white/10 transition-colors border-l-2 border-l-secondary-container">
+                Connect Wallet
+            </button>
+<div class="flex items-center gap-xs">
+<button aria-label="Wallet" class="p-2 text-on-surface-variant hover:text-primary transition-colors rounded-full hover:bg-white/5">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+</button>
+<button aria-label="Settings" class="p-2 text-on-surface-variant hover:text-primary transition-colors rounded-full hover:bg-white/5">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+</div>
+</nav>
+<!-- Main Layout Wrapper -->
+<div class="flex flex-1 pt-16">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-16 bottom-0 z-40 hidden lg:flex flex-col pt-md bg-surface-container-low/20 dark:bg-surface-container-lowest/20 backdrop-blur-2xl w-64 border-r border-white/5">
+<!-- Header Section -->
+<div class="px-6 pb-6 border-b border-white/5 mb-6">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary-container to-secondary-container p-[1px]">
+<div class="w-full h-full rounded-full bg-surface-container-low flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary-container text-sm">person</span>
+</div>
+</div>
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface text-sm">Neural Node</h2>
+<p class="font-code-md text-code-md text-on-surface-variant text-xs opacity-70">0x71C...4e1</p>
+</div>
+</div>
+<button class="w-full bg-primary-container/10 border border-primary-container/30 text-primary-fixed hover:bg-primary-container/20 transition-colors rounded-lg py-2 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">add</span>
+<span class="font-code-md text-code-md text-xs uppercase tracking-wider">New Listing</span>
+</button>
+</div>
+<!-- Navigation Tabs -->
+<nav class="flex-1 flex flex-col gap-1 px-2">
+<a class="bg-primary-container/20 text-secondary-container border-l-4 border-secondary-container px-4 py-3 flex items-center gap-3 transition-transform duration-150 active:scale-98" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+<span class="font-code-md text-code-md">Models</span>
+</a>
+<a class="text-on-surface-variant px-4 py-3 flex items-center gap-3 hover:bg-white/5 hover:bg-primary/10 transition-all transition-transform duration-150 active:scale-98 rounded-r-lg" href="#">
+<span class="material-symbols-outlined">swap_horiz</span>
+<span class="font-code-md text-code-md">Transactions</span>
+</a>
+<a class="text-on-surface-variant px-4 py-3 flex items-center gap-3 hover:bg-white/5 hover:bg-primary/10 transition-all transition-transform duration-150 active:scale-98 rounded-r-lg" href="#">
+<span class="material-symbols-outlined">cloud_upload</span>
+<span class="font-code-md text-code-md">Deployments</span>
+</a>
+<a class="text-on-surface-variant px-4 py-3 flex items-center gap-3 hover:bg-white/5 hover:bg-primary/10 transition-all transition-transform duration-150 active:scale-98 rounded-r-lg" href="#">
+<span class="material-symbols-outlined">shield</span>
+<span class="font-code-md text-code-md">Security</span>
+</a>
+</nav>
+<!-- Footer Tabs -->
+<div class="mt-auto px-2 pb-6 border-t border-white/5 pt-4">
+<a class="text-on-surface-variant px-4 py-2 flex items-center gap-3 hover:bg-white/5 hover:bg-primary/10 transition-all rounded-r-lg opacity-70 hover:opacity-100" href="#">
+<span class="material-symbols-outlined text-sm">description</span>
+<span class="font-label-sm text-label-sm">Docs</span>
+</a>
+<a class="text-on-surface-variant px-4 py-2 flex items-center gap-3 hover:bg-white/5 hover:bg-primary/10 transition-all rounded-r-lg opacity-70 hover:opacity-100" href="#">
+<span class="material-symbols-outlined text-sm">contact_support</span>
+<span class="font-label-sm text-label-sm">Support</span>
+</a>
+</div>
+</aside>
+<!-- Canvas Area -->
+<main class="flex-1 lg:ml-64 p-margin-mobile md:p-margin-desktop min-w-0">
+<!-- Breadcrumb & Back -->
+<div class="flex items-center gap-2 mb-md text-on-surface-variant font-label-sm text-label-sm">
+<a class="hover:text-secondary-container transition-colors flex items-center gap-1" href="#">
+<span class="material-symbols-outlined text-[16px]">arrow_back</span>
+                    Back to Marketplace
+                </a>
+<span class="opacity-50">/</span>
+<span class="text-primary-fixed">Generative AI</span>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-md">
+<!-- Left Column: Hero & Details (8 Cols) -->
+<div class="lg:col-span-8 flex flex-col gap-md">
+<!-- Main Hero Image Card -->
+<div class="relative w-full h-[300px] md:h-[400px] rounded-xl overflow-hidden border border-white/10 bg-surface-container-highest group">
+<img alt="AI Visualization" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700 ease-out mix-blend-screen" data-alt="A highly sophisticated abstract 3D visualization representing an advanced Artificial Intelligence neural network. The scene features a central, glowing holographic sphere constructed from intricate, interconnected cyan and deep purple data nodes. The background is a vast, dark navy blue void, creating a stark, high-tech 'Cyber-Intelligence' aesthetic. Subtle volumetric lighting highlights the transparent, glass-like textures of the data pathways, evoking a sense of real-time, high-speed quantum computation. The overall mood is futuristic, secure, and intensely computational." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3GCyY3ZMIvi9n3V5EHAoMFDisHd0jPLpKCflGAEhRbxSJT6iMLyMM_cJAHQlK62i-1s6rrk9-hkuC9zR1ZorA5qhY1iLnDuVBQuVCLYycm-rwyN3w8KfQnRHZVBBN44YPAP0S9OlgmyBZ-ZXXK6FsOMxvB1GIWTzoODn56ZQb5D0U8zmqMmgJewtQTnjZWLpvxnSLdaXRVd2mH3ts5dP8jaNsEq0hyOJv8J-Ijujv0KwEaOTD80w-1Em0YgNAqvWbMcnjnSWuilxQ"/>
+<!-- Status Overlay -->
+<div class="absolute top-4 left-4 flex items-center gap-2 bg-background/80 backdrop-blur-md border border-white/10 px-3 py-1.5 rounded-full">
+<span class="relative flex h-2.5 w-2.5">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary-container opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-secondary-container shadow-[0_0_8px_#00FFFF]"></span>
+</span>
+<span class="font-code-md text-code-md text-xs text-secondary-fixed">Online &amp; Verified</span>
+</div>
+</div>
+<!-- Model Details Glass Card -->
+<div class="bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.08)] backdrop-blur-[20px] rounded-xl p-8 relative overflow-hidden">
+<!-- Decorative glow -->
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-[80px] -z-10 pointer-events-none"></div>
+<div class="flex flex-col md:flex-row justify-between items-start gap-4 mb-6">
+<div>
+<h1 class="font-display-lg text-display-lg text-primary-fixed mb-2 tracking-tight">Synapse-X Language Model</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+                                    A highly optimized, decentralized large language model fine-tuned for smart contract auditing and automated security vulnerability detection.
+                                </p>
+</div>
+<!-- Version Badge -->
+<div class="flex-shrink-0 bg-surface-container-high border border-white/10 rounded-lg px-4 py-2 text-center">
+<span class="block font-label-sm text-label-sm text-on-surface-variant mb-1 uppercase tracking-widest">Version</span>
+<span class="font-code-md text-code-md text-primary-fixed text-lg">v2.4.1</span>
+</div>
+</div>
+<!-- Data Chips -->
+<div class="flex flex-wrap gap-2 mb-8">
+<span class="bg-secondary-container/10 text-secondary-container border border-secondary-container/30 px-3 py-1 rounded-full font-code-md text-code-md text-xs flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px]">memory</span> Transformer
+                            </span>
+<span class="bg-secondary-container/10 text-secondary-container border border-secondary-container/30 px-3 py-1 rounded-full font-code-md text-code-md text-xs flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px]">dataset</span> 70B Params
+                            </span>
+<span class="bg-primary/10 text-primary border border-primary/30 px-3 py-1 rounded-full font-code-md text-code-md text-xs flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px]">gavel</span> MIT License
+                            </span>
+</div>
+<!-- Tabs for Detail Content -->
+<div class="border-b border-white/10 flex gap-6 mb-6">
+<button class="pb-3 border-b-2 border-secondary-container text-secondary-fixed font-label-sm text-label-sm uppercase tracking-wider">Overview</button>
+<button class="pb-3 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface transition-colors font-label-sm text-label-sm uppercase tracking-wider">API Specs</button>
+<button class="pb-3 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface transition-colors font-label-sm text-label-sm uppercase tracking-wider">Benchmarks</button>
+</div>
+<div class="prose prose-invert max-w-none font-body-md text-body-md text-on-surface-variant opacity-90 leading-relaxed">
+<p>Synapse-X represents a leap in decentralized autonomous auditing. Trained on over 4 terabytes of solidity code, known exploit vectors, and formal verification proofs, it operates across the NeuralMint network providing near-instantaneous code analysis.</p>
+<p class="mt-4">By purchasing access, you acquire an immutable license key (NFT) granting you perpetual inference rights on the decentralized node cluster. Data remains encrypted end-to-end.</p>
+</div>
+</div>
+</div>
+<!-- Right Column: Purchasing & Specs (4 Cols) -->
+<div class="lg:col-span-4 flex flex-col gap-md">
+<!-- Purchasing Glass Card -->
+<div class="bg-[rgba(255,255,255,0.05)] border border-[rgba(255,255,255,0.1)] backdrop-blur-[30px] rounded-xl p-6 relative">
+<!-- Top left light catch -->
+<div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-secondary-container/50 to-transparent"></div>
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Current License Price</span>
+<span class="material-symbols-outlined text-secondary-container">local_offer</span>
+</div>
+<div class="flex items-baseline gap-2 mb-6">
+<span class="font-display-lg-mobile text-display-lg-mobile text-white tracking-tight">1.25</span>
+<span class="font-headline-md text-headline-md text-primary">ETH</span>
+<span class="font-body-md text-body-md text-on-surface-variant ml-2">≈ $4,320.00</span>
+</div>
+<!-- Neon Button -->
+<button class="w-full bg-primary-container text-white py-4 px-6 rounded-lg font-headline-md text-headline-md text-[18px] flex justify-center items-center gap-2 shadow-[0_0_15px_rgba(138,43,226,0.4)] hover:shadow-[0_0_25px_#00FFFF] border border-transparent hover:border-secondary-container transition-all duration-300 relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]"></div>
+<span class="material-symbols-outlined">shopping_cart_checkout</span>
+                            Purchase with ETH
+                        </button>
+<div class="mt-4 flex items-center justify-center gap-2 text-on-surface-variant opacity-70">
+<span class="material-symbols-outlined text-[16px]">lock</span>
+<span class="font-label-sm text-label-sm">Secured via Smart Contract</span>
+</div>
+</div>
+<!-- Technical Specs Card -->
+<div class="bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.05)] backdrop-blur-[12px] rounded-xl p-6">
+<h3 class="font-headline-md text-headline-md text-on-surface text-[18px] border-b border-white/10 pb-3 mb-4">On-Chain Signatures</h3>
+<div class="flex flex-col gap-4">
+<!-- IPFS Hash -->
+<div>
+<span class="block font-label-sm text-label-sm text-on-surface-variant mb-1">IPFS Model Weights Hash</span>
+<div class="bg-surface-container p-3 rounded border border-white/5 flex items-center justify-between group">
+<span class="font-code-md text-code-md text-secondary-container truncate max-w-[200px]">QmYwAPJzv5CZsnA625s3Xf2sm5Dya7fDya7fDya7f</span>
+<button class="text-on-surface-variant hover:text-white transition-colors" title="Copy">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+</div>
+</div>
+<!-- Creator Wallet -->
+<div>
+<span class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Creator Origin Address</span>
+<div class="bg-surface-container p-3 rounded border border-white/5 flex items-center justify-between group">
+<span class="font-code-md text-code-md text-primary-fixed truncate max-w-[200px]">0x9A34c...88F1a</span>
+<button class="text-on-surface-variant hover:text-white transition-colors" title="View on Etherscan">
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</button>
+</div>
+</div>
+<!-- Network Stats -->
+<div class="grid grid-cols-2 gap-4 mt-2">
+<div class="bg-surface-container-low p-3 rounded border border-white/5">
+<span class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Nodes Active</span>
+<span class="font-code-md text-code-md text-white">1,204</span>
+</div>
+<div class="bg-surface-container-low p-3 rounded border border-white/5">
+<span class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Total Mints</span>
+<span class="font-code-md text-code-md text-white">342</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Activity Section -->
+<section class="mt-lg border-t border-white/10 pt-lg">
+<div class="flex items-center justify-between mb-6">
+<h2 class="font-display-lg-mobile text-display-lg-mobile text-primary-fixed text-[24px]">Recent Network Activity</h2>
+<button class="text-secondary-container hover:text-white font-label-sm text-label-sm uppercase tracking-wider flex items-center gap-1 transition-colors">
+                        View All <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+<div class="flex flex-col gap-2">
+<!-- Activity Row 1 -->
+<div class="bg-[rgba(255,255,255,0.02)] border border-transparent hover:border-white/10 hover:bg-[rgba(255,255,255,0.05)] backdrop-blur-sm rounded-lg p-4 flex items-center justify-between transition-all group cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary-container/20 flex items-center justify-center text-primary border border-primary/30">
+<span class="material-symbols-outlined">receipt_long</span>
+</div>
+<div>
+<p class="font-body-md text-body-md text-white"><span class="font-code-md text-primary-fixed text-sm">0x4F2...11a</span> purchased a license</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">2 mins ago</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-code-md text-code-md text-secondary-container">1.25 ETH</p>
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">chevron_right</span>
+</div>
+</div>
+<!-- Activity Row 2 -->
+<div class="bg-[rgba(255,255,255,0.02)] border border-transparent hover:border-white/10 hover:bg-[rgba(255,255,255,0.05)] backdrop-blur-sm rounded-lg p-4 flex items-center justify-between transition-all group cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-secondary-container/20 flex items-center justify-center text-secondary-container border border-secondary-container/30">
+<span class="material-symbols-outlined">update</span>
+</div>
+<div>
+<p class="font-body-md text-body-md text-white">Creator updated model weights</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">4 hours ago</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-code-md text-code-md text-on-surface-variant text-xs">Hash: Qm...Dya</p>
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">chevron_right</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+<!-- Footer -->
+<footer class="lg:ml-64 w-full lg:w-[calc(100%-16rem)] py-lg px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-sm bg-surface-container-lowest dark:bg-surface-container-lowest border-t border-white/5 mt-xl">
+<div class="text-label-sm font-code-md text-secondary tracking-widest uppercase">
+            NEURALMINT
+        </div>
+<div class="flex gap-6">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-white transition-colors" href="#">Whitepaper</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-white transition-colors" href="#">IPFS Gateway</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-white transition-colors" href="#">Etherscan</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-white transition-colors" href="#">Governance</a>
+</div>
+<div class="font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant text-sm opacity-60">
+            © 2024 NEURALMINT DECENTRALIZED PROTOCOL
+        </div>
+</footer>
+</body></html>

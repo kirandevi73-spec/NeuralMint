@@ -1,0 +1,74 @@
+<svg width="1200" height="240" viewBox="0 0 1200 240" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Animated NeuralMint workflow</title>
+  <desc id="desc">A moving workflow from developer upload to IPFS, smart contract, wallet payment, AI engine, and result response.</desc>
+  <style>
+    .line { stroke-dasharray: 12 12; animation: move 1.5s linear infinite; }
+    .node { animation: glow 2.6s ease-in-out infinite; }
+    .node:nth-of-type(2) { animation-delay: 0.2s; }
+    .node:nth-of-type(3) { animation-delay: 0.4s; }
+    .node:nth-of-type(4) { animation-delay: 0.6s; }
+    .node:nth-of-type(5) { animation-delay: 0.8s; }
+    .node:nth-of-type(6) { animation-delay: 1s; }
+    .packet { animation: packet 5s linear infinite; }
+    @keyframes move { to { stroke-dashoffset: -48; } }
+    @keyframes glow {
+      0%, 100% { filter: drop-shadow(0 0 4px rgba(0,245,255,.18)); transform: translateY(0); }
+      50% { filter: drop-shadow(0 0 14px rgba(0,245,255,.55)); transform: translateY(-4px); }
+    }
+    @keyframes packet {
+      0% { offset-distance: 0%; opacity: 0; }
+      8%, 92% { opacity: 1; }
+      100% { offset-distance: 100%; opacity: 0; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="240">
+      <stop stop-color="#020611"/>
+      <stop offset="0.52" stop-color="#081026"/>
+      <stop offset="1" stop-color="#030711"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="40" y1="42" x2="1160" y2="206">
+      <stop stop-color="#00F5FF"/>
+      <stop offset="0.52" stop-color="#7C3CFF"/>
+      <stop offset="1" stop-color="#00F5FF"/>
+    </linearGradient>
+    <path id="route" d="M112 120H1088"/>
+  </defs>
+  <rect width="1200" height="240" rx="24" fill="url(#bg)"/>
+  <rect x="20" y="20" width="1160" height="200" rx="20" fill="rgba(255,255,255,.035)" stroke="url(#edge)" stroke-opacity=".42"/>
+  <path d="M112 120H1088" class="line" stroke="url(#edge)" stroke-width="3" stroke-linecap="round"/>
+  <circle class="packet" r="7" fill="#00F5FF" style="offset-path: path('M112 120H1088');"/>
+
+  <g font-family="Inter, Segoe UI, Arial, sans-serif" font-weight="800" text-anchor="middle">
+    <g class="node">
+      <circle cx="112" cy="120" r="34" fill="rgba(0,245,255,.11)" stroke="#00F5FF"/>
+      <text x="112" y="116" font-size="20" fill="#00F5FF">01</text>
+      <text x="112" y="164" font-size="13" fill="#ECEBFF">Upload</text>
+    </g>
+    <g class="node">
+      <circle cx="306" cy="120" r="34" fill="rgba(124,60,255,.13)" stroke="#7C3CFF"/>
+      <text x="306" y="116" font-size="20" fill="#C49CFF">02</text>
+      <text x="306" y="164" font-size="13" fill="#ECEBFF">IPFS Pin</text>
+    </g>
+    <g class="node">
+      <circle cx="500" cy="120" r="34" fill="rgba(0,245,255,.11)" stroke="#00F5FF"/>
+      <text x="500" y="116" font-size="20" fill="#00F5FF">03</text>
+      <text x="500" y="164" font-size="13" fill="#ECEBFF">Register</text>
+    </g>
+    <g class="node">
+      <circle cx="694" cy="120" r="34" fill="rgba(124,60,255,.13)" stroke="#7C3CFF"/>
+      <text x="694" y="116" font-size="20" fill="#C49CFF">04</text>
+      <text x="694" y="164" font-size="13" fill="#ECEBFF">MetaMask</text>
+    </g>
+    <g class="node">
+      <circle cx="888" cy="120" r="34" fill="rgba(0,245,255,.11)" stroke="#00F5FF"/>
+      <text x="888" y="116" font-size="20" fill="#00F5FF">05</text>
+      <text x="888" y="164" font-size="13" fill="#ECEBFF">AI Engine</text>
+    </g>
+    <g class="node">
+      <circle cx="1088" cy="120" r="34" fill="rgba(124,60,255,.13)" stroke="#7C3CFF"/>
+      <text x="1088" y="116" font-size="20" fill="#C49CFF">06</text>
+      <text x="1088" y="164" font-size="13" fill="#ECEBFF">Result</text>
+    </g>
+  </g>
+</svg>

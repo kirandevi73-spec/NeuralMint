@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NeuralMint Admin Panel</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#6700b5",
+                        "primary": "#dcb8ff",
+                        "surface-container-highest": "#323348",
+                        "on-tertiary-container": "#d9e2e8",
+                        "error-container": "#93000a",
+                        "on-tertiary": "#293236",
+                        "surface-variant": "#323348",
+                        "primary-container": "#8a2be2",
+                        "error": "#ffb4ab",
+                        "on-secondary": "#003737",
+                        "surface": "#111225",
+                        "surface-dim": "#111225",
+                        "primary-fixed": "#efdbff",
+                        "on-secondary-container": "#007070",
+                        "inverse-surface": "#e1e0fb",
+                        "on-secondary-fixed": "#002020",
+                        "on-background": "#e1e0fb",
+                        "primary-fixed-dim": "#dcb8ff",
+                        "tertiary-container": "#5c656a",
+                        "outline-variant": "#4c4354",
+                        "tertiary-fixed": "#dbe4ea",
+                        "on-tertiary-fixed-variant": "#3f484d",
+                        "on-primary": "#480081",
+                        "inverse-primary": "#8422dc",
+                        "on-error-container": "#ffdad6",
+                        "secondary-container": "#00fbfb",
+                        "inverse-on-surface": "#2e2f43",
+                        "on-secondary-fixed-variant": "#004f4f",
+                        "secondary": "#ffffff",
+                        "outline": "#988ca0",
+                        "surface-bright": "#37374d",
+                        "tertiary": "#bfc8ce",
+                        "secondary-fixed-dim": "#00dddd",
+                        "on-primary-container": "#eed9ff",
+                        "on-error": "#690005",
+                        "on-tertiary-fixed": "#141d21",
+                        "secondary-fixed": "#00fbfb",
+                        "surface-tint": "#dcb8ff",
+                        "surface-container": "#1d1e32",
+                        "on-surface": "#e1e0fb",
+                        "surface-container-lowest": "#0b0c1f",
+                        "surface-container-low": "#191a2d",
+                        "on-primary-fixed": "#2c0051",
+                        "on-surface-variant": "#cfc2d7",
+                        "surface-container-high": "#27283d",
+                        "tertiary-fixed-dim": "#bfc8ce",
+                        "background": "#111225"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "xl": "80px",
+                        "xs": "8px",
+                        "md": "24px",
+                        "margin-desktop": "64px",
+                        "margin-mobile": "20px",
+                        "lg": "48px",
+                        "base": "4px",
+                        "sm": "12px"
+                    },
+                    "fontFamily": {
+                        "display-lg-mobile": ["Geist"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display-lg": ["Geist"],
+                        "code-md": ["JetBrains Mono"],
+                        "label-sm": ["JetBrains Mono"],
+                        "headline-md": ["Geist"]
+                    },
+                    "fontSize": {
+                        "display-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "code-md": ["14px", {"lineHeight": "1.4", "letterSpacing": "0em", "fontWeight": "500"}],
+                        "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass-panel {
+            background: rgba(25, 26, 45, 0.4);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+        }
+        .neon-glow { text-shadow: 0 0 10px rgba(0, 251, 251, 0.5); }
+        /* Custom scrollbar for tables */
+        ::-webkit-scrollbar { height: 6px; width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #323348; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #4c4354; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen overflow-x-hidden selection:bg-primary-container selection:text-white">
+<!-- TopAppBar -->
+<header class="bg-surface/10 dark:bg-surface-container-low/10 backdrop-blur-xl border-b border-white/10 shadow-[0_0_20px_rgba(138,43,226,0.15)] fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16">
+<div class="flex items-center gap-md">
+<span class="text-headline-md font-display-lg font-bold tracking-tighter text-primary dark:text-primary-fixed">NEURALMINT</span>
+</div>
+<nav class="hidden md:flex items-center gap-md">
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-on-surface-variant hover:text-primary hover:bg-white/5 transition-all duration-300 px-3 py-2 rounded" href="#">Marketplace</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-on-surface-variant hover:text-primary hover:bg-white/5 transition-all duration-300 px-3 py-2 rounded" href="#">Upload</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-on-surface-variant hover:text-primary hover:bg-white/5 transition-all duration-300 px-3 py-2 rounded" href="#">Portfolio</a>
+<a class="font-label-sm text-label-sm text-secondary dark:text-secondary-fixed border-b-2 border-secondary-container pb-1 px-3 py-2" href="#">Admin</a>
+</nav>
+<div class="flex items-center gap-sm">
+<button class="text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center p-2 rounded-full hover:bg-white/5">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">account_balance_wallet</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center p-2 rounded-full hover:bg-white/5">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">settings</span>
+</button>
+<button class="hidden sm:block font-label-sm text-label-sm bg-primary-container text-white px-4 py-2 rounded-lg hover:shadow-[0_0_15px_#8a2be2] transition-all border border-transparent hover:border-primary/50">
+                Connect Wallet
+            </button>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="bg-surface-container-low/20 dark:bg-surface-container-lowest/20 backdrop-blur-2xl border-r border-white/5 docked left-0 h-full w-64 hidden lg:flex flex-col fixed top-16 bottom-0 z-40 pt-md justify-between pb-md">
+<div>
+<div class="px-md mb-lg flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary-container to-secondary-container p-[1px]">
+<div class="w-full h-full rounded-full bg-surface flex items-center justify-center overflow-hidden">
+<div class="w-6 h-6 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iIzMzMyIvPjwvc3ZnPg==')] opacity-50"></div>
+</div>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface text-sm">Neural Node</h3>
+<p class="font-code-md text-code-md text-on-surface-variant text-xs">0x71C...4e1</p>
+</div>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="font-code-md text-code-md bg-primary-container/20 text-secondary-container border-l-4 border-secondary-container px-4 py-3 flex items-center gap-3 transition-transform duration-150 active:scale-98" href="#">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+                    Models
+                </a>
+<a class="font-code-md text-code-md text-on-surface-variant px-4 py-3 flex items-center gap-3 hover:bg-white/5 transition-all duration-150 active:scale-98 border-l-4 border-transparent hover:text-primary" href="#">
+<span class="material-symbols-outlined text-lg">swap_horiz</span>
+                    Transactions
+                </a>
+<a class="font-code-md text-code-md text-on-surface-variant px-4 py-3 flex items-center gap-3 hover:bg-white/5 transition-all duration-150 active:scale-98 border-l-4 border-transparent hover:text-primary" href="#">
+<span class="material-symbols-outlined text-lg">cloud_upload</span>
+                    Deployments
+                </a>
+<a class="font-code-md text-code-md text-on-surface-variant px-4 py-3 flex items-center gap-3 hover:bg-white/5 transition-all duration-150 active:scale-98 border-l-4 border-transparent hover:text-primary" href="#">
+<span class="material-symbols-outlined text-lg">shield</span>
+                    Security
+                </a>
+</nav>
+</div>
+<div class="px-md">
+<button class="w-full font-label-sm text-label-sm border border-secondary-container/50 text-secondary-container py-2 rounded-lg hover:bg-secondary-container/10 transition-colors flex items-center justify-center gap-2 mb-md">
+<span class="material-symbols-outlined text-sm">add</span>
+                New Listing
+            </button>
+<nav class="flex flex-col gap-1">
+<a class="font-code-md text-code-md text-on-surface-variant px-4 py-2 flex items-center gap-3 hover:bg-white/5 transition-all rounded" href="#">
+<span class="material-symbols-outlined text-[16px]">description</span>
+                    Docs
+                </a>
+<a class="font-code-md text-code-md text-on-surface-variant px-4 py-2 flex items-center gap-3 hover:bg-white/5 transition-all rounded" href="#">
+<span class="material-symbols-outlined text-[16px]">contact_support</span>
+                    Support
+                </a>
+</nav>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="pt-24 pb-lg px-margin-mobile md:px-margin-desktop lg:ml-64 min-h-screen flex flex-col gap-md">
+<!-- Header -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-sm mb-sm">
+<div>
+<h1 class="font-display-lg text-display-lg text-on-surface mb-2 tracking-tight">System Oversight</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Real-time monitoring of decentralized AI assets and network activity.</p>
+</div>
+<div class="flex items-center gap-3 bg-surface-container-high px-4 py-2 rounded-full border border-white/5">
+<div class="w-2 h-2 rounded-full bg-secondary-container shadow-[0_0_8px_#00fbfb] animate-pulse"></div>
+<span class="font-code-md text-code-md text-secondary-container text-xs">Network Operational</span>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-md">
+<!-- Active Listings Table (Spans full width on xl) -->
+<div class="xl:col-span-12 glass-panel rounded-xl flex flex-col overflow-hidden">
+<div class="p-md border-b border-white/5 flex justify-between items-center bg-white/[0.02]">
+<h2 class="font-headline-md text-headline-md text-on-surface flex items-center gap-2 text-lg">
+<span class="material-symbols-outlined text-primary">view_list</span>
+                        Active Model Listings
+                    </h2>
+<span class="font-code-md text-code-md text-on-surface-variant text-xs">Showing 4 high-priority nodes</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-white/5 bg-surface-container-low/50">
+<th class="font-label-sm text-label-sm text-on-surface-variant px-md py-3 uppercase tracking-wider">Model ID / Name</th>
+<th class="font-label-sm text-label-sm text-on-surface-variant px-md py-3 uppercase tracking-wider">Compute Tier</th>
+<th class="font-label-sm text-label-sm text-on-surface-variant px-md py-3 uppercase tracking-wider">Network Status</th>
+<th class="font-label-sm text-label-sm text-on-surface-variant px-md py-3 uppercase tracking-wider">Staked Vol.</th>
+<th class="font-label-sm text-label-sm text-on-surface-variant px-md py-3 uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-white/5">
+<tr class="hover:bg-white/[0.02] transition-colors group">
+<td class="px-md py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary-container/20 border border-primary/30 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-sm">psychology</span>
+</div>
+<div>
+<div class="font-body-md text-body-md text-on-surface font-semibold text-sm">Nexus-7 Vision</div>
+<div class="font-code-md text-code-md text-on-surface-variant text-[10px]">#MOD-892A-4C</div>
+</div>
+</div>
+</td>
+<td class="px-md py-4 font-code-md text-code-md text-on-surface-variant text-xs">H100 Cluster x4</td>
+<td class="px-md py-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-secondary-container/10 text-secondary-container font-label-sm text-label-sm text-[10px] border border-secondary-container/20">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span> Processing
+                                    </span>
+</td>
+<td class="px-md py-4 font-code-md text-code-md text-on-surface text-xs">24,500 NMT</td>
+<td class="px-md py-4 text-right">
+<button class="font-label-sm text-label-sm px-3 py-1.5 rounded border border-error/50 text-error hover:bg-error/10 hover:border-error transition-all opacity-0 group-hover:opacity-100 focus:opacity-100 flex items-center gap-1 ml-auto">
+<span class="material-symbols-outlined text-[14px]">delete</span>
+                                        Remove Model
+                                    </button>
+</td>
+</tr>
+<tr class="hover:bg-white/[0.02] transition-colors group">
+<td class="px-md py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-tertiary-container/20 border border-tertiary/30 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-sm">translate</span>
+</div>
+<div>
+<div class="font-body-md text-body-md text-on-surface font-semibold text-sm">LLaMA-Sync Core</div>
+<div class="font-code-md text-code-md text-on-surface-variant text-[10px]">#MOD-11B4-9F</div>
+</div>
+</div>
+</td>
+<td class="px-md py-4 font-code-md text-code-md text-on-surface-variant text-xs">A100 Single</td>
+<td class="px-md py-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm text-[10px] border border-white/10">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span> Idle
+                                    </span>
+</td>
+<td class="px-md py-4 font-code-md text-code-md text-on-surface text-xs">8,200 NMT</td>
+<td class="px-md py-4 text-right">
+<button class="font-label-sm text-label-sm px-3 py-1.5 rounded border border-error/50 text-error hover:bg-error/10 hover:border-error transition-all opacity-0 group-hover:opacity-100 focus:opacity-100 flex items-center gap-1 ml-auto">
+<span class="material-symbols-outlined text-[14px]">delete</span>
+                                        Remove Model
+                                    </button>
+</td>
+</tr>
+<tr class="hover:bg-white/[0.02] transition-colors group">
+<td class="px-md py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary-container/20 border border-primary/30 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-sm">data_object</span>
+</div>
+<div>
+<div class="font-body-md text-body-md text-on-surface font-semibold text-sm">Quantized GPT-J</div>
+<div class="font-code-md text-code-md text-on-surface-variant text-[10px]">#MOD-77C2-1E</div>
+</div>
+</div>
+</td>
+<td class="px-md py-4 font-code-md text-code-md text-on-surface-variant text-xs">RTX 4090 Pool</td>
+<td class="px-md py-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-secondary-container/10 text-secondary-container font-label-sm text-label-sm text-[10px] border border-secondary-container/20">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span> Processing
+                                    </span>
+</td>
+<td class="px-md py-4 font-code-md text-code-md text-on-surface text-xs">15,000 NMT</td>
+<td class="px-md py-4 text-right">
+<button class="font-label-sm text-label-sm px-3 py-1.5 rounded border border-error/50 text-error hover:bg-error/10 hover:border-error transition-all opacity-0 group-hover:opacity-100 focus:opacity-100 flex items-center gap-1 ml-auto">
+<span class="material-symbols-outlined text-[14px]">delete</span>
+                                        Remove Model
+                                    </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Transactions Table (Spans 7 cols on xl) -->
+<div class="xl:col-span-7 glass-panel rounded-xl flex flex-col overflow-hidden">
+<div class="p-md border-b border-white/5 flex justify-between items-center bg-white/[0.02]">
+<h2 class="font-headline-md text-headline-md text-on-surface flex items-center gap-2 text-lg">
+<span class="material-symbols-outlined text-secondary-container">swap_horiz</span>
+                        Recent Ledger Activity
+                    </h2>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-white/5 text-xs">
+<th class="font-label-sm text-label-sm text-on-surface-variant px-md py-3 font-medium">Tx Hash</th>
+<th class="font-label-sm text-label-sm text-on-surface-variant px-md py-3 font-medium">Type</th>
+<th class="font-label-sm text-label-sm text-on-surface-variant px-md py-3 font-medium text-right">Value (NMT)</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-white/5 font-code-md text-code-md text-xs">
+<tr class="hover:bg-white/[0.02]">
+<td class="px-md py-3 text-primary/80 hover:text-primary cursor-pointer truncate max-w-[120px]">0x8f4...b2a1</td>
+<td class="px-md py-3 text-on-surface-variant">Compute Lease</td>
+<td class="px-md py-3 text-secondary-container text-right">+ 450.00</td>
+</tr>
+<tr class="hover:bg-white/[0.02]">
+<td class="px-md py-3 text-primary/80 hover:text-primary cursor-pointer truncate max-w-[120px]">0x3c2...99df</td>
+<td class="px-md py-3 text-on-surface-variant">Model Upload Fee</td>
+<td class="px-md py-3 text-on-surface text-right">- 50.00</td>
+</tr>
+<tr class="hover:bg-white/[0.02]">
+<td class="px-md py-3 text-primary/80 hover:text-primary cursor-pointer truncate max-w-[120px]">0x1a7...e44b</td>
+<td class="px-md py-3 text-on-surface-variant">Compute Lease</td>
+<td class="px-md py-3 text-secondary-container text-right">+ 1,200.00</td>
+</tr>
+<tr class="hover:bg-white/[0.02]">
+<td class="px-md py-3 text-primary/80 hover:text-primary cursor-pointer truncate max-w-[120px]">0x99b...c112</td>
+<td class="px-md py-3 text-on-surface-variant">Node Reward</td>
+<td class="px-md py-3 text-secondary-container text-right">+ 85.50</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Users / Wallets Table (Spans 5 cols on xl) -->
+<div class="xl:col-span-5 glass-panel rounded-xl flex flex-col overflow-hidden relative">
+<!-- Decorative subtle mesh gradient -->
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary-container/10 rounded-full blur-3xl pointer-events-none"></div>
+<div class="p-md border-b border-white/5 flex justify-between items-center bg-white/[0.02] relative z-10">
+<h2 class="font-headline-md text-headline-md text-on-surface flex items-center gap-2 text-lg">
+<span class="material-symbols-outlined text-primary">group</span>
+                        Active Wallets
+                    </h2>
+</div>
+<div class="overflow-x-auto relative z-10">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-white/5 text-xs">
+<th class="font-label-sm text-label-sm text-on-surface-variant px-md py-3 font-medium">Identity</th>
+<th class="font-label-sm text-label-sm text-on-surface-variant px-md py-3 font-medium">Role</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-white/5 font-code-md text-code-md text-xs">
+<tr class="hover:bg-white/[0.02]">
+<td class="px-md py-3 flex items-center gap-2">
+<div class="w-5 h-5 rounded-full bg-gradient-to-tr from-purple-500 to-cyan-500"></div>
+<span class="text-on-surface">0x44F...8a9</span>
+</td>
+<td class="px-md py-3 text-primary">Provider</td>
+</tr>
+<tr class="hover:bg-white/[0.02]">
+<td class="px-md py-3 flex items-center gap-2">
+<div class="w-5 h-5 rounded-full bg-gradient-to-tr from-emerald-500 to-blue-500"></div>
+<span class="text-on-surface">0x91A...2c3</span>
+</td>
+<td class="px-md py-3 text-on-surface-variant">Consumer</td>
+</tr>
+<tr class="hover:bg-white/[0.02]">
+<td class="px-md py-3 flex items-center gap-2">
+<div class="w-5 h-5 rounded-full bg-gradient-to-tr from-orange-500 to-pink-500"></div>
+<span class="text-on-surface">0x22B...11f</span>
+</td>
+<td class="px-md py-3 text-on-surface-variant">Consumer</td>
+</tr>
+<tr class="hover:bg-white/[0.02]">
+<td class="px-md py-3 flex items-center gap-2">
+<div class="w-5 h-5 rounded-full bg-gradient-to-tr from-purple-500 to-cyan-500"></div>
+<span class="text-on-surface">0x88C...44d</span>
+</td>
+<td class="px-md py-3 text-primary">Provider</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+</body></html>

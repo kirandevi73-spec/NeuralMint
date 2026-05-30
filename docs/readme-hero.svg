@@ -1,0 +1,149 @@
+<svg width="1200" height="420" viewBox="0 0 1200 420" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">NeuralMint animated hero</title>
+  <desc id="desc">Animated cyber glass neural marketplace banner with AI, blockchain, IPFS, wallet, and smart contract motifs.</desc>
+  <style>
+    :root {
+      --bg: #020611;
+      --panel: rgba(8, 14, 30, 0.76);
+      --cyan: #00f5ff;
+      --cyan-dim: rgba(0, 245, 255, 0.18);
+      --violet: #7c3cff;
+      --lavender: #ecebff;
+      --muted: #bfc4df;
+    }
+
+    .orb-cyan { animation: driftA 8s ease-in-out infinite alternate; }
+    .orb-violet { animation: driftB 9s ease-in-out infinite alternate; }
+    .grid { animation: gridShift 14s linear infinite; }
+    .scan { animation: scan 3.2s ease-in-out infinite; }
+    .dash { stroke-dasharray: 10 14; animation: dash 1.8s linear infinite; }
+    .pulse { animation: pulse 2s ease-in-out infinite; transform-origin: center; }
+    .float1 { animation: float 4s ease-in-out infinite; }
+    .float2 { animation: float 5.2s ease-in-out infinite reverse; }
+    .float3 { animation: float 4.7s ease-in-out infinite; }
+    .blink { animation: blink 1.2s steps(2, start) infinite; }
+    .chip { animation: chipGlow 3.6s ease-in-out infinite; }
+
+    @keyframes driftA {
+      from { transform: translate(-22px, -8px) scale(1); opacity: 0.62; }
+      to { transform: translate(34px, 20px) scale(1.08); opacity: 0.9; }
+    }
+    @keyframes driftB {
+      from { transform: translate(22px, 16px) scale(1.05); opacity: 0.58; }
+      to { transform: translate(-30px, -14px) scale(0.96); opacity: 0.88; }
+    }
+    @keyframes gridShift {
+      to { transform: translate(46px, 26px); }
+    }
+    @keyframes scan {
+      0%, 18% { transform: translateX(-1180px); opacity: 0; }
+      34%, 62% { opacity: 0.75; }
+      100% { transform: translateX(1180px); opacity: 0; }
+    }
+    @keyframes dash {
+      to { stroke-dashoffset: -48; }
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.62; }
+      50% { transform: scale(1.35); opacity: 1; }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes blink {
+      0%, 55% { opacity: 1; }
+      56%, 100% { opacity: 0; }
+    }
+    @keyframes chipGlow {
+      0%, 100% { filter: drop-shadow(0 0 0 rgba(0, 245, 255, 0)); }
+      50% { filter: drop-shadow(0 0 12px rgba(0, 245, 255, 0.34)); }
+    }
+  </style>
+
+  <defs>
+    <radialGradient id="bgGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(596 190) rotate(90) scale(430 780)">
+      <stop stop-color="#102B49"/>
+      <stop offset="0.48" stop-color="#080D24"/>
+      <stop offset="1" stop-color="#020611"/>
+    </radialGradient>
+    <linearGradient id="strokeGlow" x1="80" y1="54" x2="1130" y2="386" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#00F5FF"/>
+      <stop offset="0.52" stop-color="#7C3CFF"/>
+      <stop offset="1" stop-color="#00F5FF"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="150" y1="140" x2="760" y2="226" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ECEBFF"/>
+      <stop offset="0.45" stop-color="#00F5FF"/>
+      <stop offset="1" stop-color="#C49CFF"/>
+    </linearGradient>
+    <filter id="blur40" x="-80" y="-80" width="1360" height="580" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="42"/>
+    </filter>
+    <filter id="softGlow" x="-60" y="-60" width="1320" height="540" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="0" stdDeviation="8" flood-color="#00F5FF" flood-opacity="0.35"/>
+      <feDropShadow dx="0" dy="0" stdDeviation="18" flood-color="#7C3CFF" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="420" rx="34" fill="url(#bgGlow)"/>
+
+  <g filter="url(#blur40)">
+    <circle class="orb-cyan" cx="242" cy="86" r="138" fill="#00F5FF" fill-opacity="0.18"/>
+    <circle class="orb-violet" cx="965" cy="102" r="186" fill="#7C3CFF" fill-opacity="0.22"/>
+    <circle class="orb-cyan" cx="675" cy="410" r="220" fill="#00F5FF" fill-opacity="0.1"/>
+  </g>
+
+  <g class="grid" opacity="0.18" stroke="#00F5FF" stroke-width="1">
+    <path d="M-40 42H1240M-40 88H1240M-40 134H1240M-40 180H1240M-40 226H1240M-40 272H1240M-40 318H1240M-40 364H1240"/>
+    <path d="M22 -40V460M68 -40V460M114 -40V460M160 -40V460M206 -40V460M252 -40V460M298 -40V460M344 -40V460M390 -40V460M436 -40V460M482 -40V460M528 -40V460M574 -40V460M620 -40V460M666 -40V460M712 -40V460M758 -40V460M804 -40V460M850 -40V460M896 -40V460M942 -40V460M988 -40V460M1034 -40V460M1080 -40V460M1126 -40V460"/>
+  </g>
+
+  <rect x="20" y="20" width="1160" height="380" rx="28" fill="rgba(5, 8, 20, 0.32)" stroke="url(#strokeGlow)" stroke-opacity="0.55"/>
+  <rect class="scan" x="0" y="24" width="160" height="372" fill="rgba(0, 245, 255, 0.08)"/>
+
+  <g filter="url(#softGlow)">
+    <path class="dash" d="M752 210C822 124 930 110 1025 178C1082 220 1100 290 1070 333" stroke="#00F5FF" stroke-width="2" stroke-linecap="round"/>
+    <path class="dash" d="M742 258C800 316 893 334 970 291" stroke="#7C3CFF" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <g class="float1" filter="url(#softGlow)">
+    <circle cx="910" cy="192" r="78" fill="rgba(0, 245, 255, 0.08)" stroke="#00F5FF" stroke-opacity="0.45"/>
+    <circle cx="910" cy="192" r="42" fill="rgba(124, 60, 255, 0.12)" stroke="#7C3CFF" stroke-opacity="0.52"/>
+    <circle class="pulse" cx="910" cy="192" r="8" fill="#00F5FF"/>
+    <circle cx="872" cy="169" r="6" fill="#ECEBFF"/>
+    <circle cx="949" cy="222" r="6" fill="#C49CFF"/>
+    <path d="M872 169L910 192L949 222" stroke="#00F5FF" stroke-opacity="0.7"/>
+  </g>
+
+  <g class="float2">
+    <rect x="842" y="292" width="166" height="48" rx="14" fill="rgba(5, 8, 20, 0.72)" stroke="#00F5FF" stroke-opacity="0.34"/>
+    <text x="866" y="322" fill="#00F5FF" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">Smart Contract</text>
+  </g>
+  <g class="float3">
+    <rect x="970" y="106" width="104" height="42" rx="12" fill="rgba(5, 8, 20, 0.72)" stroke="#7C3CFF" stroke-opacity="0.5"/>
+    <text x="997" y="132" fill="#ECEBFF" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">IPFS</text>
+  </g>
+
+  <text x="84" y="96" fill="#00F5FF" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="800" letter-spacing="4">CYBER GLASS NEURAL MARKETPLACE</text>
+  <text x="84" y="178" fill="url(#titleGrad)" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="64" font-weight="900">NeuralMint</text>
+  <text x="84" y="226" fill="#ECEBFF" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="25" font-weight="650">Decentralized AI model trading powered by blockchain.</text>
+  <text x="84" y="266" fill="#BFC4DF" font-family="Consolas, Monaco, monospace" font-size="17">wallet.connect() -> ipfs.pin() -> contract.buyModel() -> ai.infer()<tspan class="blink">_</tspan></text>
+
+  <g class="chip">
+    <rect x="84" y="310" width="112" height="34" rx="17" fill="rgba(0, 245, 255, 0.1)" stroke="#00F5FF" stroke-opacity="0.45"/>
+    <text x="110" y="332" fill="#00F5FF" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="800">React</text>
+  </g>
+  <g class="chip">
+    <rect x="210" y="310" width="128" height="34" rx="17" fill="rgba(124, 60, 255, 0.12)" stroke="#7C3CFF" stroke-opacity="0.5"/>
+    <text x="235" y="332" fill="#ECEBFF" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="800">Solidity</text>
+  </g>
+  <g class="chip">
+    <rect x="352" y="310" width="102" height="34" rx="17" fill="rgba(0, 245, 255, 0.1)" stroke="#00F5FF" stroke-opacity="0.45"/>
+    <text x="381" y="332" fill="#00F5FF" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="800">IPFS</text>
+  </g>
+  <g class="chip">
+    <rect x="468" y="310" width="144" height="34" rx="17" fill="rgba(124, 60, 255, 0.12)" stroke="#7C3CFF" stroke-opacity="0.5"/>
+    <text x="493" y="332" fill="#ECEBFF" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="800">AI Engine</text>
+  </g>
+</svg>
